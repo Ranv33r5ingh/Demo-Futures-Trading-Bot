@@ -1,0 +1,37 @@
+2026-02-27 20:14:18 | DEBUG    | trading_bot.cli | CLI args received | symbol=BTCUSDT side=BUY type=MARKET qty=0.01 price=None stop_price=None
+2026-02-27 20:14:18 | DEBUG    | trading_bot.client | BinanceClient initialized. Base URL: https://testnet.binancefuture.com
+2026-02-27 20:14:18 | INFO     | trading_bot.orders | Placing MARKET order | symbol=BTCUSDT side=BUY qty=0.01
+2026-02-27 20:14:18 | DEBUG    | trading_bot.client | POST /fapi/v1/order | params (pre-sign): {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-02-27 20:14:19 | DEBUG    | trading_bot.client | Response [401] from https://testnet.binancefuture.com/fapi/v1/order → {"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+2026-02-27 20:14:19 | ERROR    | trading_bot.cli | Order placement failed: Binance API error -2015: Invalid API-key, IP, or permissions for action
+Traceback (most recent call last):
+  File "/Users/ranveersingh/Desktop/trading-bot/cli.py", line 137, in main
+    response = place_market_order(
+  File "/Users/ranveersingh/Desktop/trading-bot/bot/orders.py", line 28, in place_market_order
+    response = client.post(ORDER_ENDPOINT, params)
+  File "/Users/ranveersingh/Desktop/trading-bot/bot/client.py", line 110, in post
+    return self._handle_response(response)
+  File "/Users/ranveersingh/Desktop/trading-bot/bot/client.py", line 84, in _handle_response
+    raise RuntimeError(
+RuntimeError: Binance API error -2015: Invalid API-key, IP, or permissions for action
+2026-02-27 23:10:32 | DEBUG    | trading_bot.cli | CLI args received | symbol=BTCUSDT side=BUY type=MARKET qty=0.01 price=None stop_price=None
+2026-02-27 23:10:32 | DEBUG    | trading_bot.client | BinanceClient initialized. Base URL: https://demo-fapi.binance.com
+2026-02-27 23:10:32 | INFO     | trading_bot.orders | Placing MARKET order | symbol=BTCUSDT side=BUY qty=0.01
+2026-02-27 23:10:32 | DEBUG    | trading_bot.client | POST /fapi/v1/order | params (pre-sign): {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-02-27 23:10:33 | DEBUG    | trading_bot.client | Response [200] from https://demo-fapi.binance.com/fapi/v1/order → {"orderId":12556024001,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"UpCPFsTxvDMfpiiPRPDwdF","price":"0.00","avgPrice":"0.00","origQty":"0.010","executedQty":"0.000","cumQty":"0.000","cumQuote":"0.00000","timeInForce":"GTC","type":"MARKET","reduceOnly":false,"closePosition":false,"side":"BUY","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"MARKET","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updateTime":1772214032985}
+2026-02-27 23:10:33 | INFO     | trading_bot.orders | MARKET order response | orderId=12556024001 status=NEW
+2026-02-27 23:10:33 | INFO     | trading_bot.cli | Order placed successfully | orderId=12556024001
+2026-02-27 23:10:42 | DEBUG    | trading_bot.cli | CLI args received | symbol=BTCUSDT side=SELL type=LIMIT qty=0.01 price=99000 stop_price=None
+2026-02-27 23:10:42 | DEBUG    | trading_bot.client | BinanceClient initialized. Base URL: https://demo-fapi.binance.com
+2026-02-27 23:10:42 | INFO     | trading_bot.orders | Placing LIMIT order | symbol=BTCUSDT side=SELL qty=0.01 price=99000.0 tif=GTC
+2026-02-27 23:10:42 | DEBUG    | trading_bot.client | POST /fapi/v1/order | params (pre-sign): {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.01, 'price': 99000.0, 'timeInForce': 'GTC'}
+2026-02-27 23:10:43 | DEBUG    | trading_bot.client | Response [200] from https://demo-fapi.binance.com/fapi/v1/order → {"orderId":12556024346,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"yd5qCi7aSVlnCb1cN84YEp","price":"99000.00","avgPrice":"0.00","origQty":"0.010","executedQty":"0.000","cumQty":"0.000","cumQuote":"0.00000","timeInForce":"GTC","type":"LIMIT","reduceOnly":false,"closePosition":false,"side":"SELL","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"LIMIT","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updateTime":1772214043351}
+2026-02-27 23:10:43 | INFO     | trading_bot.orders | LIMIT order response | orderId=12556024346 status=NEW
+2026-02-27 23:10:43 | INFO     | trading_bot.cli | Order placed successfully | orderId=12556024346
+2026-02-27 23:27:37 | DEBUG    | trading_bot.cli | CLI args received | symbol=BTCUSDT side=SELL type=STOP qty=0.01 price=61500 stop_price=62000
+2026-02-27 23:27:37 | DEBUG    | trading_bot.client | BinanceClient initialized. Base URL: https://demo-fapi.binance.com
+2026-02-27 23:27:37 | INFO     | trading_bot.orders | Placing STOP order | symbol=BTCUSDT side=SELL qty=0.01 price=61500.0 triggerPrice=62000.0 tif=GTC
+2026-02-27 23:27:37 | DEBUG    | trading_bot.client | POST /fapi/v1/algoOrder | params: {'algoType': 'CONDITIONAL', 'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP', 'quantity': 0.01, 'price': 61500.0, 'triggerPrice': 62000.0, 'timeInForce': 'GTC', 'workingType': 'CONTRACT_PRICE'}
+2026-02-27 23:27:38 | DEBUG    | trading_bot.client | Response [200] from https://demo-fapi.binance.com/fapi/v1/algoOrder → {"algoId":1000000017713153,"clientAlgoId":"q59Kj0gcdndXCE4o7g2AcZ","algoType":"CONDITIONAL","orderType":"STOP","symbol":"BTCUSDT","side":"SELL","positionSide":"BOTH","timeInForce":"GTC","quantity":"0.010","algoStatus":"NEW","triggerPrice":"62000.00","price":"61500.00","icebergQuantity":null,"selfTradePreventionMode":"EXPIRE_MAKER","workingType":"CONTRACT_PRICE","priceMatch":"NONE","closePosition":false,"priceProtect":false,"reduceOnly":false,"createTime":1772215058081,"updateTime":1772215058082,"triggerTime":0,"goodTillDate":0}
+2026-02-27 23:27:38 | INFO     | trading_bot.orders | STOP order response | algoId=1000000017713153 algoStatus=NEW
+2026-02-27 23:27:38 | INFO     | trading_bot.cli | Order placed successfully | orderId=1000000017713153
